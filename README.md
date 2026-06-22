@@ -12,6 +12,6 @@ A professional-grade firewall system with GUI, built with Python and designed fo
 - ✅ 100% offline operation
 - ✅ Complete logging and analytics
 
-## Coming Soon
+## Project Status
 
 Full implementation in progress...
