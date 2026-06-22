@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Rules</title><link rel="stylesheet" href="/frontend/css/style.css"></head><body>
+<main class="card"><h2>Rule Management</h2>
+<div class="form-row"><input id="name" placeholder="Rule name"><input id="src_ip" placeholder="Source IP (optional)"></div>
+<div class="form-row"><input id="dst_ip" placeholder="Destination IP (optional)"><input id="port_start" placeholder="Port start" type="number"></div>
+<div class="form-row"><input id="port_end" placeholder="Port end" type="number"><select id="protocol"><option>any</option><option>tcp</option><option>udp</option><option>icmp</option></select></div>
+<div class="form-row"><select id="action"><option>allow</option><option>block</option></select><label><input id="enabled" type="checkbox" checked> Enabled</label></div>
+<button onclick="createRule()">Create Rule</button>
+<table><thead><tr><th>ID</th><th>Name</th><th>Action</th><th>Protocol</th><th>Enabled</th><th>Delete</th></tr></thead><tbody id="rulesTableBody"></tbody></table>
+</main><script src="/frontend/js/app.js"></script><script src="/frontend/js/rules.js"></script></body></html>
