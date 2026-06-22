@@ -1,0 +1,7 @@
+{
+  "patterns": [
+    {"name": "port_scan", "description": "Sequential connection attempts across many ports"},
+    {"name": "ddos", "description": "Burst of packets in small time windows"},
+    {"name": "bruteforce", "description": "Repeated auth-targeted requests"}
+  ]
+}

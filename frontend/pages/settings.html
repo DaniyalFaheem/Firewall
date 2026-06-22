@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Settings</title><link rel="stylesheet" href="/frontend/css/style.css"></head><body>
+<main class="card"><h2>Settings</h2><textarea id="settingsJson" rows="10">{"interface":"eth0"}</textarea><button onclick="saveSettings()">Save</button><pre id="settingsResult"></pre></main>
+<script src="/frontend/js/app.js"></script>
+<script>
+async function saveSettings() {
+  const value = document.getElementById('settingsJson').value;
+  try {
+    const parsed = JSON.parse(value);
+    const res = await api('/api/settings', { method: 'POST', body: JSON.stringify(parsed) });
+    document.getElementById('settingsResult').textContent = JSON.stringify(res, null, 2);
+  } catch (e) {
+    document.getElementById('settingsResult').textContent = 'Invalid JSON';
+  }
+}
+</script></body></html>

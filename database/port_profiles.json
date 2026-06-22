@@ -1,0 +1,10 @@
+{
+  "sensitive_ports": ["22", "23", "3389", "5900", "3306", "5432"],
+  "common_services": {
+    "22": "ssh",
+    "80": "http",
+    "443": "https",
+    "3306": "mysql",
+    "5432": "postgresql"
+  }
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline Firewall Dashboard</title>
+  <link rel="stylesheet" href="/frontend/css/style.css" />
+  <link rel="stylesheet" href="/frontend/css/responsive.css" />
+</head>
+<body>
+  <header>
+    <h1>🔐 Offline Firewall Dashboard</h1>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/pages/rules.html">Rules</a>
+      <a href="/pages/traffic.html">Traffic</a>
+      <a href="/pages/alerts.html">Alerts</a>
+      <a href="/pages/simulator.html">Simulator</a>
+      <a href="/pages/analytics.html">Analytics</a>
+      <a href="/pages/settings.html">Settings</a>
+    </nav>
+  </header>
+  <main>
+    <section class="card-grid">
+      <article class="card"><h3>Packets</h3><p id="totalPackets">0</p></article>
+      <article class="card"><h3>Average Threat Score</h3><p id="avgThreat">0</p></article>
+      <article class="card"><h3>Latest Alert</h3><p id="latestAlert">None</p></article>
+    </section>
+    <section class="card">
+      <h2>Live Traffic</h2>
+      <pre id="liveTraffic">Waiting for packet updates...</pre>
+    </section>
+  </main>
+  <script src="/frontend/js/app.js"></script>
+  <script src="/frontend/js/dashboard.js"></script>
+</body>
+</html>
