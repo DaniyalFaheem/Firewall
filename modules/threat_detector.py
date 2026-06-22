@@ -10,6 +10,9 @@ class ThreatDetector:
         self.malicious_ips = self._load_json(malicious_ips_file, {}).get("ips", [])
         self.threat_patterns = self._load_json(threat_patterns_file, {}).get("patterns", [])
         self.port_profiles = self._load_json(port_profiles_file, {})
+        self.sensitive_ports = {
+            int(port) for port in self.port_profiles.get("sensitive_ports", []) if str(port).isdigit()
+        }
         self.source_ports: Dict[str, Deque[int]] = defaultdict(lambda: deque(maxlen=200))
         self.source_timestamps: Dict[str, Deque[float]] = defaultdict(lambda: deque(maxlen=500))
 
@@ -77,7 +80,11 @@ class ThreatDetector:
                     "action_taken": "flagged",
                 })
 
-        if dst_port is not None and str(dst_port) in self.port_profiles.get("sensitive_ports", []):
-            score += 5
+        if dst_port is not None:
+            try:
+                if int(dst_port) in self.sensitive_ports:
+                    score += 5
+            except (TypeError, ValueError):
+                pass
 
         return {"threat_score": min(score, 100.0), "alerts": alerts}

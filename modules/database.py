@@ -87,8 +87,8 @@ class DatabaseManager:
             return dict(row) if row else None
 
     def execute(self, query: str, params: Iterable[Any] = ()) -> int:
-        with self.connection() as conn:
-            with self._lock:
+        with self._lock:
+            with self.connection() as conn:
                 cur = conn.execute(query, params)
                 return cur.lastrowid
 

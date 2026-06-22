@@ -1,4 +1,5 @@
 from flask import Blueprint, jsonify, request
+import logging
 
 
 def create_simulator_blueprint(simulator):
@@ -15,7 +16,8 @@ def create_simulator_blueprint(simulator):
             return jsonify({"success": True, "data": result})
         except ValueError as exc:
             return jsonify({"success": False, "error": str(exc)}), 400
-        except Exception as exc:
-            return jsonify({"success": False, "error": f"Simulation failed: {exc}"}), 500
+        except Exception:
+            logging.exception("Simulation failed")
+            return jsonify({"success": False, "error": "Simulation failed"}), 500
 
     return bp

@@ -158,5 +158,5 @@ def create_app(config_object=Config):
 
 if __name__ == "__main__":
     app = create_app()
-    app.firewall["sniffer"].start(lambda pkt: app.firewall["simulator"].event_callback(pkt))
+    app.firewall["sniffer"].start(process_packet)
     app.firewall["socket"].run(app, host=Config.HOST, port=Config.PORT, debug=Config.DEBUG)

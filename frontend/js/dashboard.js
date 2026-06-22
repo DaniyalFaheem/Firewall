@@ -3,7 +3,7 @@ async function refreshDashboard() {
   if (!analytics.success) return;
   document.getElementById('totalPackets').textContent = analytics.data.total_packets;
   document.getElementById('avgThreat').textContent = analytics.data.avg_threat_score;
-  const latest = analytics.data.recent_alerts[0];
+  const latest = analytics.data.recent_alerts?.[0];
   document.getElementById('latestAlert').textContent = latest ? `${latest.alert_type} (${latest.severity})` : 'None';
 
   const traffic = await api('/api/traffic');

@@ -1,4 +1,5 @@
 from flask import Blueprint, jsonify, request
+import logging
 from modules.rule_manager import RuleValidationError
 
 
@@ -17,8 +18,9 @@ def create_rules_blueprint(rule_manager):
             return jsonify({"success": True, "data": rule}), 201
         except RuleValidationError as exc:
             return jsonify({"success": False, "error": str(exc)}), 400
-        except Exception as exc:
-            return jsonify({"success": False, "error": f"Failed to create rule: {exc}"}), 500
+        except Exception:
+            logging.exception("Failed to create rule")
+            return jsonify({"success": False, "error": "Failed to create rule"}), 500
 
     @bp.route("/api/rules/<int:rule_id>", methods=["PUT"])
     def update_rule(rule_id: int):
@@ -30,8 +32,9 @@ def create_rules_blueprint(rule_manager):
             return jsonify({"success": True, "data": rule})
         except RuleValidationError as exc:
             return jsonify({"success": False, "error": str(exc)}), 400
-        except Exception as exc:
-            return jsonify({"success": False, "error": f"Failed to update rule: {exc}"}), 500
+        except Exception:
+            logging.exception("Failed to update rule")
+            return jsonify({"success": False, "error": "Failed to update rule"}), 500
 
     @bp.route("/api/rules/<int:rule_id>", methods=["DELETE"])
     def delete_rule(rule_id: int):

@@ -51,7 +51,9 @@ class AttackSimulator:
                 for _ in range(80)
             ]
         else:
-            raise ValueError("Unsupported attack type")
+            raise ValueError(
+                f"Unsupported attack type '{attack_type}'. Supported types: port_scan, ddos, bruteforce"
+            )
 
         self._emit(packets)
         return {"attack_type": attack_type, "packets_generated": len(packets)}

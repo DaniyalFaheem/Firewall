@@ -30,6 +30,11 @@ class FirewallApiTests(unittest.TestCase):
         self.app = create_app(TestConfig)
         self.client = self.app.test_client()
 
+    def tearDown(self):
+        db_path = Path(TestConfig.DB_PATH)
+        if db_path.exists():
+            db_path.unlink()
+
     def test_rule_crud_and_analytics(self):
         create = self.client.post(
             "/api/rules",

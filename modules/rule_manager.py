@@ -16,7 +16,7 @@ class RuleManager:
         try:
             ip_address(ip_value)
         except ValueError as exc:
-            raise RuleValidationError(f"Invalid {field_name}: {ip_value}") from exc
+            raise RuleValidationError(f"Invalid {field_name}: {ip_value} - {str(exc)}") from exc
         return ip_value
 
     def _validate_port(self, value: Optional[int], field_name: str) -> Optional[int]:

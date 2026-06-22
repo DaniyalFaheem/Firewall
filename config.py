@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 
@@ -9,7 +10,7 @@ class Config:
     HOST = "0.0.0.0"
     PORT = 8000
     DEBUG = False
-    SECRET_KEY = "offline-firewall-secret"
+    SECRET_KEY = os.getenv("FIREWALL_SECRET_KEY", "offline-firewall-secret")
 
     DB_PATH = str(BASE_DIR / "firewall.db")
     LOG_DIR = BASE_DIR / "logs"
